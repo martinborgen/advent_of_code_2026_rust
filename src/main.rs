@@ -10,10 +10,16 @@ fn main() {
 
     match day.as_str() {
         "1" => println!(
-            "part1: {}, part2: {}",
+            "Day 1: part1: {}, part2: {}",
             days::day01::part1(&input),
             days::day01::part2(&input)
         ),
+        "2" => println!(
+            "Day 2: part1: {}, part2: {}",
+            days::day02::part1(&input),
+            days::day02::part2(&input),
+        ),
+
         _ => eprintln!("unknown day"),
     }
 }
