@@ -1,6 +1,6 @@
 const PATTERN: &str = "roygbv";
 
-// Jump matrix gives jump = matrix[where you are][wehre you want to go]
+// Jump matrix gives jump = matrix[where you are][where you want to go]
 //   r o y g b v
 // r 6 5 4 3 2 1
 // o 1 6 5 4 3 2
@@ -9,13 +9,22 @@ const PATTERN: &str = "roygbv";
 // b 4 3 2 1 6 5
 // v 5 4 3 2 1 6
 fn make_jump_matrix() -> Vec<Vec<usize>> {
+    // vec![
+    //     vec![6, 5, 4, 3, 2, 1],
+    //     vec![1, 6, 5, 4, 3, 2],
+    //     vec![2, 1, 6, 5, 4, 3],
+    //     vec![3, 2, 1, 6, 5, 4],
+    //     vec![4, 3, 2, 1, 6, 5],
+    //     vec![5, 4, 3, 2, 1, 6],
+    // ]
+    //
     vec![
-        vec![6, 5, 4, 3, 2, 1],
-        vec![1, 6, 5, 4, 3, 2],
-        vec![2, 1, 6, 5, 4, 3],
-        vec![3, 2, 1, 6, 5, 4],
-        vec![4, 3, 2, 1, 6, 5],
-        vec![5, 4, 3, 2, 1, 6],
+        vec![6, 1, 2, 3, 4, 5],
+        vec![5, 6, 1, 2, 3, 4],
+        vec![4, 5, 6, 1, 2, 3],
+        vec![3, 4, 5, 6, 1, 2],
+        vec![2, 3, 4, 5, 6, 1],
+        vec![1, 2, 3, 4, 5, 6],
     ]
 }
 
@@ -40,7 +49,7 @@ pub fn part1(input: &str) -> usize {
             continue;
         }
         let jmp = translate_char_to_idx(c);
-        let jmp_dist = jump_matrix[jmp][current];
+        let jmp_dist = jump_matrix[current][jmp];
 
         // println!(
         //     "char: {} Pos: {}, jump dist: {}, new pos: {}",
@@ -60,15 +69,6 @@ pub fn part2(input: &str) -> usize {
     let jump_matrix = make_jump_matrix();
     let mut dist = 0;
     let mut current = 0;
-
-    for c in input.chars() {
-        if c == '\n' {
-            continue;
-        }
-
-        // TODO: fix the transposing matrix? We want a matrix[pos] = vector of all possible
-        // locations. Then just choose max.
-    }
 
     todo!()
 }
