@@ -1,6 +1,6 @@
 const PATTERN: &str = "roygbv";
 
-// Jump matrix gives jump = matrix[where you are][where you want to go]
+/// Jump matrix gives `let jump = matrix[where you are][where you want to go]`
 //   r o y g b v
 // r 6 5 4 3 2 1
 // o 1 6 5 4 3 2
@@ -66,11 +66,44 @@ pub fn part1(input: &str) -> usize {
 }
 
 pub fn part2(input: &str) -> usize {
-    let jump_matrix = make_jump_matrix();
     let mut dist = 0;
+    // let mut current = translate_char_to_idx(input.chars().next().unwrap());
     let mut current = 0;
 
-    todo!()
+    // character_vec is a vector with, if the input is obbvb:
+    // roygbv
+    // 010031
+    let mut character_vec = vec![0; PATTERN.len()];
+    for c in input.chars() {
+        if c == '\n' {
+            continue;
+        }
+        let idx = translate_char_to_idx(c);
+        character_vec[idx] += 1;
+    }
+
+    for _ in 0..input.len() {
+        for i in 0..PATTERN.len() {
+            let idx = if current < i {
+                current + PATTERN.len() - i
+            } else {
+                current - i
+            };
+            let option = character_vec[idx];
+
+            if option > 0 {
+                let jump = PATTERN.len() - i;
+                dist += jump;
+                current = (current + jump) % 6;
+
+                break;
+            }
+        }
+
+        character_vec[current] -= 1;
+    }
+
+    dist
 }
 
 #[cfg(test)]
@@ -82,5 +115,13 @@ mod test {
         assert_eq!(part1("roygbv"), 11);
         assert_eq!(part1("vbgyor"), 30);
         assert_eq!(part1("vvvvvv"), 35);
+    }
+
+    #[test]
+    fn part_2_sample() {
+        assert_eq!(part2("rybryb"), 32);
+        assert_eq!(part2("vrvbvg"), 33);
+        assert_eq!(part2("groovyyoyo"), 55);
+        assert_eq!(part2("roygbvroygbvroygbv"), 103);
     }
 }
