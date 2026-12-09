@@ -19,6 +19,11 @@ fn main() {
             days::day02::part1(&input),
             days::day02::part2(&input),
         ),
+        "3" => println!(
+            "Day 3: part1: {}, part2: {}",
+            days::day03::part1(&input),
+            days::day03::part2(&input),
+        ),
 
         _ => eprintln!("unknown day"),
     }
