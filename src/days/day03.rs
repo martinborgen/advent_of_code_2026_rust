@@ -74,4 +74,65 @@ mod test {
         assert_eq!(part1(sample_3), 2);
         assert_eq!(part1(sample_4), 5);
     }
+
+    #[test]
+    fn test_sample_part_2() {
+        let sample_1 = "#...#
+.....
+.....
+.....
+#...#";
+        let sample_2 = ".#...
+....#
+.....
+#....
+...#.";
+        let sample_3 = "..#..
+.....
+#...#
+.....
+..#..";
+        let sample_4 = "....#..
+.......
+#......
+.......
+......#
+.......
+..#....";
+        let sample_5 = "#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#";
+        let sample_6 = "..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..";
+        let sample_7 = "#.###
+.##.#
+##.##
+.#.#.
+.##.#";
+        let sample_8 = "#######
+#######
+#######
+#######
+#######
+#######
+#######";
+
+        // assert_eq!(part2(sample_1), 1);
+        // assert_eq!(part2(sample_2), 1);
+        // assert_eq!(part2(sample_3), 1);
+        // assert_eq!(part2(sample_4), 1);
+        // assert_eq!(part2(sample_5), 6);
+        // assert_eq!(part2(sample_6), 6);
+        // assert_eq!(part2(sample_7), 5);
+        assert_eq!(part2(sample_8), 196);
+    }
 }
